@@ -838,7 +838,130 @@ body {
   color: var(--text-muted);
 }
 
-/* History table */
+/* Student info form */
+.student-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.field-required {
+  color: var(--danger);
+}
+
+.text-input,
+.select-input {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 10px 12px;
+  font-size: 0.94rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.14s, box-shadow 0.14s;
+}
+
+.text-input:focus,
+.select-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-error {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+/* Sync status banner */
+.sync-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.sync-banner.saving {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.sync-banner.saved {
+  background: var(--success-soft);
+  color: var(--success);
+  border-color: var(--success-border);
+}
+
+.sync-banner.error {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+
+.sync-banner.warn {
+  background: var(--warning-soft);
+  color: var(--warning);
+  border-color: var(--warning-border);
+}
+
+/* History table & filters */
+.history-toolbar {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr auto;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.history-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  text-align: center;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.stat-card span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
 .history-list {
   display: flex;
   flex-direction: column;
@@ -857,16 +980,55 @@ body {
   background: var(--surface);
 }
 
+.history-student {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 3px;
+}
+
+.class-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
 .history-score {
   font-size: 1.1rem;
   font-weight: 800;
   color: var(--primary);
 }
 
+.history-score.good {
+  color: var(--success);
+}
+
+.history-score.mid {
+  color: var(--warning);
+}
+
+.history-score.low {
+  color: var(--danger);
+}
+
 .empty-state {
   text-align: center;
   padding: 40px 20px;
   color: var(--text-muted);
+}
+
+.notice-card {
+  background: var(--warning-soft);
+  border: 1px solid var(--warning-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: var(--text);
+  font-size: 0.88rem;
+  margin-bottom: 14px;
 }
 
 /* Responsive */
@@ -891,6 +1053,15 @@ body {
   }
   .choice-grid {
     grid-template-columns: 1fr;
+  }
+  .student-grid {
+    grid-template-columns: 1fr;
+  }
+  .history-toolbar {
+    grid-template-columns: 1fr;
+  }
+  .history-stats {
+    grid-template-columns: 1fr 1fr 1fr;
   }
   .card {
     padding: 18px;

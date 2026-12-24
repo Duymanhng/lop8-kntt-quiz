@@ -1,0 +1,138 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following data structures:
+//
+// Collection: attempts
+// Document ID: auto-generated (e.g. via addDoc)
+// Access Pattern: Public read (shared quiz history board) & public
+//   append-only create (no Firebase Authentication / login).
+//   Immutable once created (update and delete denied).
+// Fields:
+//   - studentName: string (required, 1..60 chars) - Student display name
+//   - studentClass: string (optional, 0..30 chars) - Class name (e.g. "8A1")
+//   - subjectId: string (required, enum: toan|van|khtn|lsdl|anh|tin|congnghe|gdcd)
+//   - subjectName: string (required, 1..80 chars) - Display name of the subject
+//   - minutes: int (required, enum: 10|15|30) - Quiz duration in minutes
+//   - difficulty: string (required, enum: easy|medium|hard) - Difficulty tier
+//   - correct: int (required, 0..total) - Number of correct answers
+//   - total: int (required, must equal minutes: 10|15|30) - Total questions
+//   - score10: number (required, 0..10, matches correct*10/total within 0.01)
+//   - elapsedSec: int (required, 1..7200) - Elapsed time in seconds
+//   - dateLabel: string (optional, 0..50 chars) - Formatted client date label
+//   - createdAt: timestamp (required, must equal request.time) - Server timestamp
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Validate that all required fields exist
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Validate a required string field length
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // Validate an optional string field (if present, must be string within length)
+    function isValidOptionalString(data, field, minLen, maxLen) {
+      return !(field in data) || isValidString(data[field], minLen, maxLen);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidAttempt(data) {
+      let allowedFields = [
+        'studentName',
+        'studentClass',
+        'subjectId',
+        'subjectName',
+        'minutes',
+        'difficulty',
+        'correct',
+        'total',
+        'score10',
+        'elapsedSec',
+        'dateLabel',
+        'createdAt'
+      ];
+
+      let requiredFields = [
+        'studentName',
+        'subjectId',
+        'subjectName',
+        'minutes',
+        'difficulty',
+        'correct',
+        'total',
+        'score10',
+        'elapsedSec',
+        'createdAt'
+      ];
+
+      let validSubjects = [
+        'toan',
+        'van',
+        'khtn',
+        'lsdl',
+        'anh',
+        'tin',
+        'congnghe',
+        'gdcd'
+      ];
+
+      let validMinutes = [10, 15, 30];
+      let validDifficulties = ['easy', 'medium', 'hard'];
+
+      return hasOnlyAllowedFields(data, allowedFields) &&
+             hasRequiredFields(data, requiredFields) &&
+             isValidString(data.studentName, 1, 60) &&
+             isValidOptionalString(data, 'studentClass', 0, 30) &&
+             data.subjectId is string && data.subjectId in validSubjects &&
+             isValidString(data.subjectName, 1, 80) &&
+             data.minutes is int && data.minutes in validMinutes &&
+             data.difficulty is string && data.difficulty in validDifficulties &&
+             data.total is int && data.total == data.minutes &&
+             data.correct is int && data.correct >= 0 && data.correct <= data.total &&
+             data.score10 is number && data.score10 >= 0 && data.score10 <= 10 &&
+             math.abs(data.score10 - (data.correct * 10.0 / data.total)) <= 0.01 &&
+             data.elapsedSec is int && data.elapsedSec >= 1 && data.elapsedSec <= 7200 &&
+             isValidOptionalString(data, 'dateLabel', 0, 50) &&
+             data.createdAt is timestamp && data.createdAt == request.time;
+    }
+
+    // ===============================================================
+    // Collections
+    // ===============================================================
+
+    // Public quiz attempts board (no login required, append-only)
+    match /attempts/{attemptId} {
+      allow read: if true;
+      allow create: if isValidAttempt(request.resource.data);
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // Default deny all other collections and nested subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
