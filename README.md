@@ -2,10 +2,12 @@
 
 Web ôn tập trắc nghiệm đơn giản, sáng và dễ thao tác dành cho học sinh **Lớp 8 (HK1)** theo bộ SGK **Kết nối tri thức với cuộc sống**.
 
-## 8 môn học (240 câu hỏi)
+## 10 môn học (300 câu hỏi)
 - **Toán 8** (30 câu)
 - **Ngữ văn 8** (30 câu)
-- **KHTN 8 — trọng tâm Vật lí + Hóa học** (30 câu)
+- **KHTN 8 (Vật lí)** (30 câu)
+- **KHTN 8 (Hóa học)** (30 câu)
+- **KHTN 8 (Sinh học)** (30 câu)
 - **Lịch sử & Địa lí 8** (30 câu)
 - **Tiếng Anh 8 — Global Success** (30 câu)
 - **Tin học 8** (30 câu)

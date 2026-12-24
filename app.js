@@ -48,7 +48,7 @@ const state = {
 };
 
 function getSubjects() {
-  const order = ["toan", "van", "khtn", "lsdl", "anh", "tin", "congnghe", "gdcd"];
+  const order = ["toan", "van", "khtn", "hoa", "sinh", "lsdl", "anh", "tin", "congnghe", "gdcd"];
   return order
     .map(id => window.SUBJECT_BANKS[id])
     .filter(Boolean);

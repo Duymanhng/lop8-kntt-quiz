@@ -14,7 +14,7 @@ rules_version = '2';
 // Fields:
 //   - studentName: string (required, 1..60 chars) - Student display name
 //   - studentClass: string (optional, 0..30 chars) - Class name (e.g. "8A1")
-//   - subjectId: string (required, enum: toan|van|khtn|lsdl|anh|tin|congnghe|gdcd)
+//   - subjectId: string (required, enum: toan|van|khtn|hoa|sinh|lsdl|anh|tin|congnghe|gdcd)
 //   - subjectName: string (required, 1..80 chars) - Display name of the subject
 //   - minutes: int (required, enum: 10|15|30) - Quiz duration in minutes
 //   - difficulty: string (required, enum: easy|medium|hard) - Difficulty tier
@@ -91,6 +91,8 @@ service cloud.firestore {
         'toan',
         'van',
         'khtn',
+        'hoa',
+        'sinh',
         'lsdl',
         'anh',
         'tin',
